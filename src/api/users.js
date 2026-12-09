@@ -1,5 +1,5 @@
 // Mention IA : fichier réalisé avec l'aide de Claude
-// Il nous a servi de modèle pour écrire les autres pages
+// Il nous a servi de modèle pour écrire les autres fichiers de api/
 
 import client, {getList} from './client.js';
 
