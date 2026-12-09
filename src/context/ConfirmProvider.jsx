@@ -1,3 +1,5 @@
+// Mention IA : fichier réalisé en partie avec l'aide de Claude
+
 import {useCallback, useRef, useState} from 'react';
 import {ConfirmContext} from '@/context/confirmContext.js';
 import ConfirmDialog from '@/components/ConfirmDialog/ConfirmDialog.jsx';
@@ -33,3 +35,5 @@ export default function ConfirmProvider({children}) {
         </ConfirmContext.Provider>
     );
 }
+
+// Fin du code réalisé avec l'aide de l'IA

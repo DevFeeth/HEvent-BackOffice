@@ -1,3 +1,6 @@
+// Mention IA : fichier réalisé avec l'aide de Claude
+// Il nous a servi de modèle pour écrire les autres pages
+
 import {useCallback, useState} from 'react';
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom';
 import useFetch from '@/hooks/useFetch.js';
@@ -191,3 +194,5 @@ export default function UserEditPage() {
 
     return <UserEditForm key={version} user={data.user} roles={data.roles} backPath={backPath}/>;
 }
+
+// Fin du code réalisé avec l'aide de l'IA

@@ -1,3 +1,6 @@
+// Mention IA : fichier réalisé avec l'aide de Claude
+// Il nous a servi de modèle pour écrire les autres fichiers de api/
+
 import client, {getList} from './client.js';
 
 export const getMe = async () => (await client.get('/users/me')).data;
@@ -16,3 +19,5 @@ export const deleteUser = async (id) => {
 };
 
 export const getUser = async (id) => (await client.get(`/users/${id}`)).data;
+
+// Fin du code réalisé avec l'aide de l'IA

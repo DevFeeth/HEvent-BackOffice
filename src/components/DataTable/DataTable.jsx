@@ -1,3 +1,6 @@
+// Mention IA : fichier réalisé avec l'aide de Claude
+// Il nous a servi de modèle pour écrire d'autres composants
+
 import ErrorMessage from '@/components/ErrorMessage/ErrorMessage.jsx';
 import styles from './DataTable.module.css';
 
@@ -50,3 +53,5 @@ export default function DataTable({
         </div>
     );
 }
+
+// Fin du code réalisé avec l'aide de l'IA

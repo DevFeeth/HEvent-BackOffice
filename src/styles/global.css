@@ -1,3 +1,6 @@
+/* Mention IA : CSS réalisé avec l'aide de Claude.
+   Ce fichier et les .module.css des pages ont été générés puis adaptés par nous. */
+
 :root {
   --color-text: #1f2328;
   --color-muted: #59636e;
@@ -105,3 +108,5 @@ select:focus {
 input:read-only:focus {
   box-shadow: none;
 }
+
+/* Fin du code réalisé avec l'aide de l'IA */

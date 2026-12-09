@@ -38,6 +38,7 @@ const toTicketPayload = (row) => ({
     available_quantity: Number(row.available_quantity),
 });
 
+// Ne garde que les champs modifiés, pour n'envoyer à l'API que ce qui a changé
 const diff = (original, updated) =>
     Object.fromEntries(Object.entries(updated).filter(([key, value]) => original[key] !== value));
 
@@ -46,6 +47,7 @@ const hasChanges = (changes) => Object.keys(changes).length > 0;
 export const getCapacity = (rows) =>
     rows.reduce((total, row) => total + (Number(row.available_quantity) || 0), 0);
 
+// Accepte la virgule comme le point (25,50 ou 25.50)
 const PRICE_PATTERN = /^\d+([.,]\d{1,2})?$/;
 
 function validateTicketRow(row, names) {
@@ -82,6 +84,7 @@ export function validateEventForm(form, rows) {
     return null;
 }
 
+// Mention IA : code réalisé avec l'aide de Claude
 export class SaveStepError extends Error {
     constructor(step, cause) {
         super(`${step} : ${getApiErrorMessage(cause)}`, {cause});
@@ -103,6 +106,7 @@ export async function saveEventChanges({event, ticketTypes, initialForm, form, r
         await runStep('Événement', () => updateEvent(event.id, eventChanges));
     }
 
+    // D'abord les suppressions, pour qu'un nouveau type puisse reprendre le nom d'un type retiré
     const keptIds = new Set(rows.map(({id}) => id));
     for (const ticketType of ticketTypes.filter(({id}) => !keptIds.has(id))) {
         await runStep(`Retrait de « ${ticketType.name} »`, () => deleteTicketType(ticketType.id));
@@ -125,6 +129,7 @@ export async function saveEventChanges({event, ticketTypes, initialForm, form, r
         await runStep(`Ajout de « ${payload.name} »`, () => addTicketType(event.id, payload));
     }
 }
+// Fin du code réalisé avec l'aide de l'IA
 
 // L'événement est créé avant ses types de tickets : si un ticket échoue, eventId permet de continuer en modification
 export async function createEventWithTickets({form, rows}) {

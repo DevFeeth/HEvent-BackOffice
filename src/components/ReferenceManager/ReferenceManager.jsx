@@ -31,6 +31,7 @@ export default function ReferenceManager({
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState('');
 
+    // Mention IA : début du code réalisé avec l'aide de Claude
     const run = useCallback(async (action) => {
         setBusy(true);
         setMessage('');
@@ -46,6 +47,7 @@ export default function ReferenceManager({
             setBusy(false);
         }
     }, [reload, onChanged]);
+    // Fin du code réalisé avec l'aide de l'IA
 
     async function handleCreate(e) {
         e.preventDefault();
@@ -79,6 +81,7 @@ export default function ReferenceManager({
         }
     }, [confirm, run, onDelete]);
 
+    // Mention IA : code réalisé avec l'aide de Claude
     const columns = useMemo(() => {
         const isEditing = (item) => editing?.name === item.name;
 
@@ -135,6 +138,7 @@ export default function ReferenceManager({
             },
         ];
     }, [editing, busy, usageHeader, usageKey, getLockReason, handleUpdate, handleDelete]);
+    // Fin du code réalisé avec l'aide de l'IA
 
     return (
         <>

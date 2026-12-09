@@ -1,3 +1,6 @@
+// Mention IA : fichier réalisé avec l'aide de Claude
+// Il nous a servi de modèle pour écrire la page EventsPage
+
 import {useCallback, useMemo, useState} from 'react';
 import {Link, useLocation, useSearchParams} from 'react-router-dom';
 import useFetch from '@/hooks/useFetch.js';
@@ -203,3 +206,5 @@ export default function UsersPage() {
         </>
     );
 }
+
+// Fin du code réalisé avec l'aide de l'IA
