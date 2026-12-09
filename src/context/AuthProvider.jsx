@@ -10,6 +10,7 @@ export default function AuthProvider({children}) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(Boolean(getToken()));
 
+    // Au rechargement de la page on a encore le token mais plus l'utilisateur : on le redemande à l'API
     useEffect(() => {
         if (!getToken()) return;
         getMe()
@@ -30,6 +31,7 @@ export default function AuthProvider({children}) {
         return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onExpired);
     }, []);
 
+    // On demande /users/me pour connaître le rôle, et on refuse tout ce qui n'est pas admin
     const login = useCallback(async (email, password, remember = true) => {
         const token = await apiLogin(email, password);
         setToken(token, remember);

@@ -5,6 +5,7 @@ export default function useFetch(fetcher) {
     const [state, setState] = useState({data: null, loading: true, error: null, version: 0});
 
     useEffect(() => {
+        // Si le composant change de requête ou disparaît avant la réponse, on ignore l'ancienne réponse
         let cancelled = false;
         // Les anciennes données restent affichées pendant le rechargement
         setState((s) => (s.loading ? s : {...s, loading: true}));
