@@ -1,3 +1,5 @@
+// Mention IA : fichier réalisé en partie avec l'aide de Claude
+
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {AuthContext} from './authContext.js';
 import {login as apiLogin} from '@/api/auth.js';
@@ -59,3 +61,5 @@ export default function AuthProvider({children}) {
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
+
+// Fin du code réalisé avec l'aide de l'IA

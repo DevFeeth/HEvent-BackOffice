@@ -84,6 +84,7 @@ export function validateEventForm(form, rows) {
     return null;
 }
 
+// Mention IA : code réalisé avec l'aide de Claude
 export class SaveStepError extends Error {
     constructor(step, cause) {
         super(`${step} : ${getApiErrorMessage(cause)}`, {cause});
@@ -128,6 +129,7 @@ export async function saveEventChanges({event, ticketTypes, initialForm, form, r
         await runStep(`Ajout de « ${payload.name} »`, () => addTicketType(event.id, payload));
     }
 }
+// Fin du code réalisé avec l'aide de l'IA
 
 // L'événement est créé avant ses types de tickets : si un ticket échoue, eventId permet de continuer en modification
 export async function createEventWithTickets({form, rows}) {

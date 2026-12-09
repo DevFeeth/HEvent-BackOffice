@@ -1,3 +1,6 @@
+/* Mention IA : fichier réalisé avec l'aide de Figma
+CSS généré avec les pages, comme pour la plus part du CSS*/
+
 .select {
   padding: 4px 8px;
   font-size: 13px;
@@ -93,3 +96,5 @@ button.danger:hover:not(:disabled) {
 .rowLink:hover {
   color: var(--color-primary);
 }
+
+/* Fin du code réalisé avec l'aide de l'IA */

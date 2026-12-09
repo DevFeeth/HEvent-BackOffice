@@ -12,6 +12,7 @@ export function getErrorKind(error) {
 
 export const isRetryableError = (error) => getErrorKind(error) !== ERROR_KIND.CLIENT;
 
+// Mention IA : début du code réalisé avec l'aide de Claude
 // L'API répond en anglais : on traduit les messages qu'on connaît, sinon on affiche le texte tel quel
 const KNOWN_MESSAGES = {
     'The dates of an event cannot be in the past': 'Les dates d\'un événement ne peuvent pas être dans le passé.',
@@ -30,6 +31,7 @@ const KNOWN_MESSAGES = {
         'Trop de tentatives de connexion échouées. Réessayez dans 15 minutes.',
     'No field to update': 'Aucune modification à enregistrer.',
 };
+// Fin du code réalisé avec l'aide de l'IA
 
 const STATUS_MESSAGES = {
     400: 'Les données envoyées sont invalides.',

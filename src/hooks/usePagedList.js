@@ -12,6 +12,7 @@ export default function usePagedList(fetchPage, pageSize = DEFAULT_PAGE_SIZE) {
     const [page, setPage] = useState(1);
     const searched = useDebouncedValue(search.trim());
 
+    // Mention IA : code réalisé avec l'aide de Claude
     const fetcher = useCallback(
         () => fetchPage({search: searched || undefined, page, limit: pageSize}),
         [fetchPage, searched, page, pageSize]
@@ -25,6 +26,7 @@ export default function usePagedList(fetchPage, pageSize = DEFAULT_PAGE_SIZE) {
     useEffect(() => {
         if (data && page > pageCount) setPage(pageCount);
     }, [data, page, pageCount]);
+    // Fin du code réalisé avec l'aide de l'IA
 
     const setSearch = useCallback((value) => {
         setSearchValue(value);

@@ -10,6 +10,7 @@ const RETRYABLE_METHODS = new Set(['get', 'head', 'options']);
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Mention IA : code réalisé avec l'aide de Claude
 function shouldRetry(error) {
     const {config, response} = error;
     if (!config || !RETRYABLE_METHODS.has(config.method)) return false;
@@ -18,6 +19,7 @@ function shouldRetry(error) {
     if (!response) return true;
     return response.status >= 500 || response.status === 429;
 }
+// Fin du code réalisé avec l'aide de l'IA
 
 const client = axios.create({
     baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api/v1',
@@ -32,6 +34,7 @@ client.interceptors.request.use((config) => {
     return config;
 });
 
+// Mention IA : code réalisé avec l'aide de Claude
 client.interceptors.response.use(
     (response) => response,
     async (error) => {
@@ -52,6 +55,7 @@ client.interceptors.response.use(
         return Promise.reject(error);
     }
 );
+// Fin du code réalisé avec l'aide de l'IA
 
 // Liste paginée : le corps contient la page demandée, le header X-Total-Count le nombre total d'éléments
 export async function getList(url, params) {
